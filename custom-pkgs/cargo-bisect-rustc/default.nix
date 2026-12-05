@@ -30,7 +30,7 @@ pkgs: pkgs.rustPlatform.buildRustPackage {
     pkgs.lib.optionals pkgs.stdenv.isLinux [ patchelfPatch ];
 
   nativeBuildInputs = with pkgs; [ pkg-config ];
-  buildInputs = with pkgs; [ openssl xz ];
+  buildInputs = with pkgs; [ openssl xz libgit2 ];
 
   PKG_CONFIG_PATH = "${pkgs.openssl}/lib";
 
