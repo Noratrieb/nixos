@@ -189,7 +189,7 @@
         openssh.authorizedKeys.keys = [
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG0n1ikUG9rYqobh7WpAyXrqZqxQoQ2zNJrFPj12gTpP"
         ];
-        extraGroups = [ "wheel" "networkmanager" "audio" "libvirtd" "docker" ];
+        extraGroups = [ "wheel" "networkmanager" "audio" "libvirtd" "docker" "wireshark" ];
         packages = with pkgs; [
           vscode
           chromium
@@ -286,6 +286,8 @@
   };
 
   programs.java.enable = true;
+
+  programs.wireshark.enable = true;
 
   programs.nix-ld = {
     # i love programs that work
