@@ -121,11 +121,6 @@
     users = [ "nora" ];
   };
 
-  services.tailscale = {
-    enable = true;
-    useRoutingFeatures = "both";
-  };
-
   services.openssh = {
     enable = true;
     hostKeys = [
@@ -149,24 +144,10 @@
   };
 
   environment.systemPackages = with pkgs; [
-    tailscale
     os-prober
     usbutils # steam client logs complain about lsusb
     kdiskmark
   ];
-
-  networking.firewall = {
-    trustedInterfaces = [ "tailscale0" ];
-    allowedUDPPorts = [ config.services.tailscale.port ];
-    allowedTCPPorts = [
-      /*SSH*/
-      22
-      11434
-    ];
-
-    # https://github.com/tailscale/tailscale/issues/4432#issuecomment-1112819111
-    checkReversePath = "loose";
-  };
 
   # TODO: ENABLE NVIDIA DRIVERS WHEN THEY STOP BEING READY
   #hardware.nvidia-container-toolkit.enable = true;

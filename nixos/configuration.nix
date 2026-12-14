@@ -234,6 +234,7 @@
 
   environment.enableDebugInfo = true;
   environment.systemPackages = with pkgs; [
+    tailscale
     vim
     wget
     curl
@@ -289,6 +290,12 @@
 
   programs.wireshark.enable = true;
 
+
+  services.tailscale = {
+    enable = true;
+    useRoutingFeatures = "both";
+  };
+
   programs.nix-ld = {
     # i love programs that work
     enable = true;
@@ -314,9 +321,17 @@
 
   hardware.enableAllFirmware = true;
 
-  # Open ports in the firewall.
   networking.firewall = {
-    enable = true;
+    trustedInterfaces = [ "tailscale0" ];
+    allowedUDPPorts = [ config.services.tailscale.port ];
+    allowedTCPPorts = [
+      /*SSH*/
+      22
+      11434
+    ];
+
+    # https://github.com/tailscale/tailscale/issues/4432#issuecomment-1112819111
+    checkReversePath = "loose";
   };
 
   system.nixos.distroName = "🏳️‍⚧️";
