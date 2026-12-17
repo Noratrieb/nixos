@@ -6,8 +6,8 @@ let
     (pkgs.fetchFromGitHub {
       owner = "Noratrieb";
       repo = "colouncher";
-      rev = "1bc9a2374770b9d43d81993398609656008862cb";
-      hash = "sha256-6tuFzF/iaDwvAvi0LbFZjS7oYRXSQoao3902dpd9svU=";
+      rev = "e5d40ce812749845a84c6abf8a3a7db247da98b1";
+      hash = "sha256-rYgBN1A2sVCBqXc1UwGZ2hokaVp+3wwC5yZK6hyyI3U=";
     }))
     { inherit pkgs; };
 in
