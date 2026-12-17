@@ -5,6 +5,8 @@
     policies = {
       DisableFirefoxAccounts = true;
       DisableAccounts = true;
+      PasswordManagerEnabled = false;
+      OfferToSaveLogins = false;
     };
     profiles = {
       nora = {
