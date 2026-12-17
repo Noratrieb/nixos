@@ -277,6 +277,12 @@
   #   enableSSHSupport = true;
   # };
 
+  services.syncthing = {
+    enable = true;
+    user = "nora";
+    dataDir = "/home/nora";
+  };
+
   programs.steam = {
     enable = true;
     remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
