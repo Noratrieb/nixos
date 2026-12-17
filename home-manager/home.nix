@@ -71,6 +71,7 @@ in
     rustup # rustup from nix for rust :)
     gamescope # so i can put it in steam startup command lines
     wl-clipboard
+    chipass
     (olympus.override {
       celesteWrapper = "steam-run";
     })

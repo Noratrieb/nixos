@@ -116,10 +116,19 @@
     };
   };
 
+  services.syncthing = {
+    enable = true;
+    user = "nora";
+    dataDir = "/home/nora";
+  };
+
   hardware.openrazer = {
     enable = true;
     users = [ "nora" ];
   };
+
+  # playing archipelago with friends
+  # services.zerotierone.enable = true;
 
   services.openssh = {
     enable = true;

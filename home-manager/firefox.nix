@@ -41,8 +41,8 @@
           bitwarden
           tampermonkey
           sidebery
-          darkreader
           sponsorblock
+          keepassxc-browser
         ];
 
         bookmarks = {
